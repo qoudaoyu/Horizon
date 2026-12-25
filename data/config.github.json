@@ -18,6 +18,10 @@
     "profiles_dir": "profiles",
     "default_profile": "tech-news",
     "profile_settings": {
+      "frontier-ai": {
+        "threshold": 6.0,
+        "topic_dedup": true
+      },
       "tech-news": {
         "threshold": 6.8,
         "topic_dedup": true
@@ -30,6 +34,54 @@
   },
   "sources": {
     "github": [
+      {
+        "type": "repo_releases",
+        "owner": "anthropics",
+        "repo": "claude-code",
+        "enabled": true,
+        "category": "claude",
+        "profile": "frontier-ai"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "anthropics",
+        "repo": "anthropic-sdk-python",
+        "enabled": true,
+        "category": "claude",
+        "profile": "frontier-ai"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "openai",
+        "repo": "codex",
+        "enabled": true,
+        "category": "openai",
+        "profile": "frontier-ai"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "openai",
+        "repo": "openai-python",
+        "enabled": true,
+        "category": "openai",
+        "profile": "frontier-ai"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "google-gemini",
+        "repo": "gemini-cli",
+        "enabled": true,
+        "category": "gemini",
+        "profile": "frontier-ai"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "googleapis",
+        "repo": "python-genai",
+        "enabled": true,
+        "category": "gemini",
+        "profile": "frontier-ai"
+      },
       {
         "type": "user_events",
         "username": "karpathy",
@@ -65,6 +117,54 @@
       "profile": "tech-news"
     },
     "rss": [
+      {
+        "name": "OpenAI News",
+        "url": "https://openai.com/news/rss.xml",
+        "enabled": true,
+        "category": "openai",
+        "profile": "frontier-ai",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Anthropic News",
+        "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml",
+        "enabled": true,
+        "category": "claude",
+        "profile": "frontier-ai",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Anthropic Research",
+        "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_research.xml",
+        "enabled": true,
+        "category": "claude",
+        "profile": "frontier-ai",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Anthropic Engineering",
+        "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_engineering.xml",
+        "enabled": true,
+        "category": "claude",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Google AI Blog",
+        "url": "https://blog.google/technology/ai/rss/",
+        "enabled": true,
+        "category": "gemini",
+        "profile": "frontier-ai",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Google DeepMind Blog",
+        "url": "https://deepmind.google/blog/rss.xml",
+        "enabled": true,
+        "category": "gemini",
+        "profile": "frontier-ai",
+        "content_extractor": "trafilatura"
+      },
       {
         "name": "Simon Willison",
         "url": "https://simonwillison.net/atom/everything/",
@@ -116,6 +216,16 @@
         "profile": "tech-news"
       }
     ],
+    "google_news": {
+      "enabled": true,
+      "query": "Anthropic OR Claude OR OpenAI OR ChatGPT OR \"Google Gemini\" OR DeepMind",
+      "language": "en",
+      "country": "US",
+      "ceid": null,
+      "max_results": 20,
+      "category": "frontier-ai",
+      "profile": "frontier-ai"
+    },
     "reddit": {
       "enabled": true,
       "subreddits": [
@@ -146,8 +256,9 @@
     "time_window_hours": 24
   },
   "digest": {
-    "max_items": 20,
+    "max_items": 25,
     "profile_order": [
+      "frontier-ai",
       "tech-news",
       "tech-blog"
     ],
