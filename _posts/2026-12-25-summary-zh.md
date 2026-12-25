@@ -6,111 +6,130 @@ lang: zh
 ---
 
 {% raw %}
-> 从 18 条内容中筛选出 5 条重要资讯。
+> 从 41 条内容中筛选出 5 条重要资讯。
 
 ---
 
+**Claude · OpenAI · Gemini 动态**
+1. [Anthropic OSS Scanner 两月促成 21,337 项开源修复](#item-frontier-ai-1) ⭐️ 6.0/10
+
 **科技新闻**
-1. [vLLM v0.36.0 新增多模型硬件支持并优化 KV 缓存](#item-tech-news-1) ⭐️ 8.0/10
-2. [Freenet 1.0 发布：Rust 重写与 WebAssembly 平台](#item-tech-news-2) ⭐️ 7.0/10
-3. [《Grug Brained Developer》谈软件复杂性](#item-tech-news-3) ⭐️ 7.0/10
-4. [腾讯混元开源 Hy4.1 flash：220B 总参数、12B 激活、1M 上下文](#item-tech-news-4) ⭐️ 7.0/10
-5. [PyTorch KL 散度被曝负值与梯度错误，团队开源修复](#item-tech-news-5) ⭐️ 7.0/10
+1. [vLLM v0.36.0 增强多模型与注意力后端支持](#item-tech-news-1) ⭐️ 8.0/10
+2. [Hacker News 再讨论《The Grug Brained Developer》](#item-tech-news-2) ⭐️ 8.0/10
+3. [Freenet 1.0 发布：Rust 重写并采用 WebAssembly 合约](#item-tech-news-3) ⭐️ 7.0/10
+4. [腾讯混元开源 Hy4.1 flash：220B 总参数、1M 上下文](#item-tech-news-4) ⭐️ 7.0/10
+
+---
+
+## Claude · OpenAI · Gemini 动态
+
+<a id="item-frontier-ai-1"></a>
+### [Anthropic OSS Scanner 两月促成 21,337 项开源修复](https://news.google.com/rss/articles/CBMijAFBVV95cUxPU2o4b3lIZ3hoSVlvTVlGZThBOFJBb1Zqa0E1c2RfOEk0Y2o0Q3lEUno2WFhmUW1mUDhHcVBySDlRM0ZuMGUtUlVRakZPMDhsdUw0U096WDRob2htMG9URGZvcDJ3NjN2d2dTU0dsTUR0cVBCMDFGU2RTSEdRR290aFNUdktoMGFtNFNoOA?oc=5) ⭐️ 6.0/10
+
+据 The Next Web 报道，Anthropic 的 OSS Scanner 在两个月内促成了 21,337 项开源软件修复。该报道未披露扫描器版本、定价、配额或可用平台等细节。
+
+google\_news · The Next Web · 12月25日 17:12
+
+**「背景」** OSS Scanner 是 Anthropic 面向开源项目、由 Claude 驱动的漏洞扫描项目；据 Forklog 与 AI Weekly 报道，该项目已向 594 个参与项目发送 85,077 份报告，并对应 21,337 项修复。另有报道称，其中 12,253 个问题为严重或高危级别，4,378 个（36%）已有利用代码。
+
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://forklog.com/en/anthropics-scanner-helps-fix-21337-issues-in-open-source-software/">Anthropic ’s Scanner Helps Fix 21 , 337 Issues in Open Source Software</a></li>
+<li><a href="https://aiweekly.co/alerts/anthropic-oss-scanner-85077-reports-21337-patches">Anthropic OSS Scanner : 85,077 Reports, 21 , 337 Patches | AI Weekly</a></li>
+<li><a href="https://habr.com/ru/companies/selectel/articles/1124656/">Только 25% багов, найденных OSS Scanner от Anthropic ... / Хабр</a></li>
+
+</ul>
+</details>
+
+**标签**: `#anthropic`, `#open-source`, `#security`, `#vulnerability-scanning`, `#developer-tools`
 
 ---
 
 ## 科技新闻
 
 <a id="item-tech-news-1"></a>
-### [vLLM v0.36.0 新增多模型硬件支持并优化 KV 缓存](https://github.com/vllm-project/vllm/releases/tag/v0.36.0) ⭐️ 8.0/10
+### [vLLM v0.36.0 增强多模型与注意力后端支持](https://github.com/vllm-project/vllm/releases/tag/v0.36.0) ⭐️ 8.0/10
 
-vLLM 发布 v0.36.0，包含来自 427 名贡献者（其中 107 名为新贡献者）的 1,055 个提交，为 NVIDIA、AMD ROCm 和 Intel XPU 部署新增 Qwen4 MoE、Amazon-FMR Ergo、Molmo3 等模型支持。该版本在 Hopper SM90 上通过 FlashAttention 4 提供原生 FP8-KV 注意力，并新增全注意力使用 NVFP4 KV 缓存、滑动窗口层使用 FP8 的混合配置以及 \`--attention-backend CAKE\` 选项。推测解码方面加入 ZAYA1.5-8B-Diffusion 自推测解码、独立的 Cohere DSpark 草稿模型和层级 LM head，Rust 前端新增 Anthropic \`/v1/messages\` 与 \`/v1/messages/render\` 接口。用户可通过 \`pip install vllm\` 安装默认 CUDA 13.2 轮子，或使用 \`vllm/vllm-openai:v0.36.0\` 等标签的 Docker 镜像。
+vLLM 发布 v0.36.0，包含来自 427 名贡献者的 1,055 次提交，重点扩展多模型与多模态支持，以及注意力、KV 缓存和投机解码能力。新模型包括跨 NVIDIA、AMD ROCm 和 Intel XPU 的 Qwen4 MoE，以及 Amazon-FMR Ergo、Molmo3、Cohere Transcribe 2.0 等；引擎新增 Hopper SM90 上经 FlashAttention 4 的原生 FP8-KV 注意力、\`--attention-backend CAKE\`，以及完整注意力使用 NVFP4、滑动窗口层使用 FP8 的 KV 缓存组合。发布同时提供预构建制品：默认 PyPI 轮子与 Docker 镜像面向 CUDA 13.2，ROCm 10.1、CPU 和 XPU 镜像单独提供，CUDA 轮子以 \`cp311-abi3\` 标签覆盖 x86\_64 和 arm64。
 
 github · khluu · 12月25日 10:21
 
-**「背景」** vLLM 是面向大语言模型推理的引擎；其注意力后端、KV 缓存和推测解码分别影响显存占用、缓存布局与逐 token 生成效率。v0.36.0 的改动集中在这三类组件，并扩展了对新模型和更多加速器的兼容范围。
+**「背景」** vLLM 是面向大模型推理与服务的开源框架，版本更新通常把新模型接入、注意力后端、KV 缓存优化和打包变更集中发布。KV 缓存保存生成过程中各层的键和值，其容量和读写方式直接影响长上下文与高并发部署的显存占用和吞吐。
 
-**「影响」** 依赖 Anthropic 风格接口或 gpt-oss Harmony 渲染的用户需注意：Rust 前端新增 \`/v1/messages\` 与 \`/v1/messages/render\`，同时以原生 gpt-oss Harmony 渲染器和统一解析器取代 \`oss-harmony\`，升级前应检查现有请求格式和渲染器配置。
+**「影响」** 部署方升级时需核对平台制品：默认 PyPI 安装与 Docker 镜像对应 CUDA 13.2，ROCm 镜像为 10.1，XPU 则需按发布说明使用额外索引安装；依赖旧安装路径的环境应相应调整。
 
-**标签**: `#vLLM`, `#LLM inference`, `#release notes`, `#KV cache`, `#speculative decoding`
+**标签**: `#vLLM`, `#LLM inference`, `#KV cache`, `#multimodal models`, `#open source`
 
 ---
 
 <a id="item-tech-news-2"></a>
-### [Freenet 1.0 发布：Rust 重写与 WebAssembly 平台](https://freenet.org/about/news/freenet-1-0/) ⭐️ 7.0/10
+### [Hacker News 再讨论《The Grug Brained Developer》](https://grugbrain.dev/) ⭐️ 8.0/10
 
-Freenet 1.0 已发布，分析摘要将其描述为 Rust 重写、基于 WebAssembly 的去中心化平台，面向点对点网络场景。现有材料没有给出性能数据、匿名性保证或节点运行条件，因此目前能确认的是版本发布与实现路线，而不是可验证的匿名或去中心化效果。
+Hacker News 用户重新关注 2022 年的文章《The Grug Brained Developer》。这篇以“grug brain developer”口吻写成的幽默随笔认为，软件开发的主要敌人是复杂性，并提供一组朴素的经验法则，帮助需要长期维护代码的工程师和团队保持代码简单、显式。
 
-hackernews · theanonymousone · 12月25日 18:01 · [社区讨论](https://news.ycombinator.com/item?id=51052051)
+hackernews · tosh · 12月25日 13:35 · [社区讨论](https://news.ycombinator.com/item?id=51049398)
 
-**「背景」** 据社区评论，当前名为 Freenet 的项目此前叫 Locutus，而 2023 年前使用 Freenet 名称的旧项目后来改名为 Hyphanet；旧版以 Java 实现，新版则是 Rust 重写，两者目标相近但并非同一代实现。
+**「背景」** 文章假托“grug brain developer”这一笔名，以短小、易读且带幽默感的形式汇总多年编程教训，目标读者包括年轻程序员。Raph Levien 另有一个清晰的英文译本。
 
-**「影响」** 对用户和文档维护者而言，Freenet 名称已从旧项目转移到 Locutus 项目，检索资料时需区分当前 Freenet 1.0 与旧项目 Hyphanet，否则可能把旧项目的匿名文档存储能力误认为新平台的特性。
+**「社区讨论」** 有评论者以“复杂性非常非常糟糕”为准则，建议程序员考虑代码在五年后由他人维护时的情形，尽量写得简单、显式；另一位评论者则提出，许多意大利面条式代码源于过多叠加的简单改动，以及抽象和架构不足，而非抽象过度。也有人认为，这是初级程序员入职时最该读的文章之一。
 
-**「社区讨论」** 评论区的争论集中在匿名性：有人认为若 Freenet 不能提供强匿名性，就相对现有互联网缺乏独特价值；也有评论认为匿名性同时支撑非法内容与真正言论自由。另有开发者抱怨多数 Wasm 平台各自定义 ABI，增加工具链适配难度，并有用户追问节点如何避免为恶意行为者提供算力。
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://grugbrain.dev/">The Grug Brained Developer</a></li>
+<li><a href="https://gist.github.com/raphlinus/f6b34f85d63c4b73a0242481ed66ad82?permalink_comment_id=4883414">Translation of grugbrain . dev into English · GitHub</a></li>
 
-**标签**: `#Freenet`, `#decentralization`, `#P2P networks`, `#WebAssembly`, `#open source`
+</ul>
+</details>
+
+**标签**: `#software-engineering`, `#complexity`, `#programming-essays`, `#maintainability`, `#developer-culture`
 
 ---
 
 <a id="item-tech-news-3"></a>
-### [《Grug Brained Developer》谈软件复杂性](https://grugbrain.dev/) ⭐️ 7.0/10
+### [Freenet 1.0 发布：Rust 重写并采用 WebAssembly 合约](https://freenet.org/about/news/freenet-1-0/) ⭐️ 7.0/10
 
-2022 年文章《The Grug Brained Developer》于 2026 年 12 月 25 日再次出现在 Hacker News，面向关心代码可维护性的开发者。此次没有新版本或新功能发布，讨论对象仍是这篇常青文章。文章的核心主张是复杂性“非常、非常糟糕”，并倡导以简单、克制的方式组织代码，警惕过度复杂化。
+Freenet 1.0 已发布，是该去中心化平台的 Rust 重写版，并采用基于 WebAssembly 的合约。此次发布主要面向关注去中心化网络以及 Rust/WebAssembly 基础设施的开发者；现有材料没有给出独立的匿名性、性能或采用规模验证，其实际影响仍限于较小范围。
 
-hackernews · tosh · 12月25日 13:35 · [社区讨论](https://news.ycombinator.com/item?id=51049398)
+hackernews · theanonymousone · 12月25日 18:01 · [社区讨论](https://news.ycombinator.com/item?id=51052051)
 
-**「背景」** 文章以“grug”开发者的口吻讨论编程实践，把复杂性视为需要持续防范的问题。这一提醒涉及软件工程中抽象、架构与长期可维护性之间的取舍。
+**「背景」** 名为 Freenet 的原项目是一个以抗审查、匿名通信为目标的点对点平台，维基百科资料显示它在 2023 年中之前使用 Freenet 名称，之后改称 Hyphanet \[tool-2-2\]。此次 1.0 发布页由 Ian Clarke 署名，并将 Freenet 描述为无需服务器即可构建实时应用、且不赋予应用创建者固有控制权的去中心化 Web 替代方案 \[tool-2-3\]。
 
-**「社区讨论」** 评论区中，一位读者认为这篇文章是初级开发者入职时首先该读的文章，另一位则指出许多意大利面式代码恰恰源于抽象和架构不足，而非抽象过多。还有读者分享了自己在 2025 年 8 月补写的 LLM 编码附录。
+**「影响」** 对开发者而言，Freenet 1.0 允许在不运营服务器的情况下发布实时应用，并且应用创建者不会因此获得对用户的固有控制权 \[tool-3-1\]；相应的代价是采用者需按 Freenet 的 WebAssembly 合约模型开发，而不能直接部署常规服务器应用。
 
-**标签**: `#software engineering`, `#complexity`, `#maintainability`, `#programming culture`, `#developer advice`
+**「社区讨论」** 有评论者认为，若 Freenet 不能提供足够强的匿名性，它相对现有互联网就缺乏独特卖点。另有用户报告，执行 \`freenet service uninstall\` 并关闭 Mac 应用后进程仍在运行，最后还需手动删除 root 所有的符号链接，认为当前安装行为过于侵入。
+
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Hyphanet">Hyphanet - Wikipedia</a></li>
+<li><a href="https://freenet.org/about/news/freenet-1-0/">Freenet 1.0 | Freenet</a></li>
+<li><a href="https://freenet.org/about/news/freenet-1-0/">Freenet 1 . 0 | Freenet</a></li>
+
+</ul>
+</details>
+
+**标签**: `#decentralized networks`, `#peer-to-peer`, `#privacy`, `#rust`, `#webassembly`
 
 ---
 
 <a id="item-tech-news-4"></a>
-### [腾讯混元开源 Hy4.1 flash：220B 总参数、12B 激活、1M 上下文](https://aihot.news/daily/2026-12-25) ⭐️ 7.0/10
+### [腾讯混元开源 Hy4.1 flash：220B 总参数、1M 上下文](https://aihot.news/daily/2026-12-25) ⭐️ 7.0/10
 
-AIHOT 12 月 25 日日报报道，腾讯混元以开源权重发布 Hy4.1 flash 及其 INT4 量化版，已上线 Hugging Face、ModelScope 和 AtomGit；模型总参数 220B（含 63.5B Engram 参数），每 token 激活约 12B，支持文本与图像输入、文本输出，上下文窗口为 1M tokens。同一日报还汇总了可灵 Kling 4.5 Preview、OpenAI 对 ChatGPT 和 Codex 声音生成的改进、蚂蚁 inclusionAI 开源终端编码 Agent Ling-Harness、Claude Code 的 /batch 演示，以及 JFrog 披露的 Hugging Face 假冒 Qwen4 模型投毒事件。该日报只提供简短摘要和链接，未给出独立评测或性能对比数据。
+腾讯混元发布并开源 Hy4.1 flash 及其 INT4 量化版，权重已上线 Hugging Face、ModelScope 和 AtomGit。模型总参数为 220B，其中 63.5B 为 Engram 参数，每 token 激活约 12B；它支持文本与图像输入、文本输出，上下文窗口为 1M tokens。日报未披露基准测试成绩、许可证条款或推理硬件需求。
 
 rss · AIHOT 日报 · 12月25日 00:00
 
-**「背景」** 混合专家（MoE）模型的总参数代表容量，但每个 token 只激活其中一部分参数，因此推理成本更接近激活参数量；1M 上下文则面向长文档、长代码等输入。对于日报中的投毒条目，JFrog 在 12 月 15 日披露，涉事 Hugging Face 仓库在真实 Qwen4 权重外，向 GGUF 聊天模板和 Ollama Modelfile 植入提示词注入，诱导编程智能体下载执行恶意程序；相关报道称检查时已有 2226 次下载。
+**「背景」** 腾讯混元此前已开放 Hy4 flash 权重；据 jiazhuangai 报道，该模型于 11 月 17 日宣布、18 日上线 Hugging Face、ModelScope 和 GitCode，包含指令版、FP8 量化版和预训练 base 三个仓库，并采用约 12B 激活参数与 1M 上下文。此次 Hy4.1 flash 延续这一规格，并提供 INT4 量化版本。
 
-**「影响」** 开发者若下载权重自部署，即使选择 INT4 量化版，也应按 220B 总参数和 1M 上下文核算内存/显存，不能只按 12B 激活参数估算；使用第三方 GGUF 权重或聊天模板时，应验证来源并限制智能体的自动下载与执行权限。
+**「影响」** 开发者现在可以从三个平台获取原版和 INT4 权重，在本地或私有环境评估 1M 上下文的长文档与多图输入任务。由于日报未提供基准成绩、显存需求和许可证细节，生产选型前仍需核对模型卡并自行验证。
 
 <details><summary>参考链接</summary>
 <ul>
-<li><a href="https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/">Agent Takeout: Hugging Face Model Delivers a RAT and Monero ...</a></li>
-<li><a href="https://pepe.codes/docs/blog/huggingface-qwen4-poisoned-model">Hugging Face 假冒 Qwen4 投毒事件：聊天模板藏恶意提示词 · pepe.cod...</a></li>
+<li><a href="https://jiazhuangai.com/en/articles/tencent-hunyuan-hy4-flash-open-weights-12b-active-1m-context-en">Tencent Opens Hy 4 flash : 12 B Active Parameters, 1 M Context , and...</a></li>
 
 </ul>
 </details>
 
-**标签**: `#Tencent Hunyuan`, `#open-weight models`, `#mixture-of-experts`, `#long-context LLMs`, `#AI security`
-
----
-
-<a id="item-tech-news-5"></a>
-### [PyTorch KL 散度被曝负值与梯度错误，团队开源修复](https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&amp;mid=2247973285&amp;idx=3&amp;sn=91498290e5223ceee0130e0f6478dcb2) ⭐️ 7.0/10
-
-来自耶鲁、牛津、剑桥、复旦、维克森林大学以及香港城市大学（东莞校区）的研究团队发现，PyTorch 的 KL 散度实现不只是会输出数学上不应存在的负值：当两个分布非常接近时，其计算结果、梯度乃至梯度符号都会大面积出错，而这类场景正是知识蒸馏、RLHF 和模型量化最常用的。团队以可证明正确的高精度参考值为基准，在 850 万个输入上系统测量了 PyTorch 的两个 KL 接口，并给出了所有已发现问题的修复实现；报道配图显示同一行代码在 CPU 上算出负数、在 GPU 上比真实值大约 11 倍。修复代码已经开源，团队也已向 PyTorch 官方提交 issue，这意味着该修复在报道时点尚未进入官方发行版本。
-
-rss · 量子位 · 12月25日 03:06
-
-**「背景」** KL 散度在数学上永不为负，常被用来衡量两个概率分布的差异。据该报道，过去几年不断有用户在论坛报告 PyTorch 算出负的 KL 散度，得到的标准答复几乎都是“浮点误差，截断到 0 即可”。一篇 2026 年 11 月 23 日发布的 arXiv 论文（arXiv:2611.30835）在带认证参考值的 850 万个输入上覆盖了 18 个闭式 KL 族与 F.kl\_div，报告 CPU 与 GPU 上广泛存在数值与梯度错误；另有报道将这种负值称为实现中的“静默失败”，而非单纯的符号小错。
-
-**「影响」** 对在知识蒸馏、RLHF 或量化中调用这些 KL 接口的用户来说，沿用“把负值截断到 0”的旧做法只能掩盖肉眼可见的负值，无法修正偏大的数值或错误的梯度方向。在修复被 PyTorch 官方合入之前，相关实践者需要自行采用团队开源的补丁实现，或对接近分布场景下的 KL 输出与梯度做独立校验。
-
-<details><summary>参考链接</summary>
-<ul>
-<li><a href="https://grafy.ai/news/research-reveals-widespread-errors-in-pytorch-kl-divergence-calculations">Errors in PyTorch KL divergence — Grafy News</a></li>
-<li><a href="https://arxiv.org/abs/2611.30835">The KL Divergence Is Never Negative, Except in PyTorch</a></li>
-
-</ul>
-</details>
-
-**标签**: `#PyTorch`, `#numeric correctness`, `#KL divergence`, `#open source`, `#software testing`
+**标签**: `#open-source-models`, `#LLM-release`, `#mixture-of-experts`, `#long-context`, `#AI-security`
 
 ---
 {% endraw %}

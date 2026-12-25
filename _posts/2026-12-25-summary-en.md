@@ -6,108 +6,130 @@ lang: en
 ---
 
 {% raw %}
-> From 18 items, 5 important content pieces were selected
+> From 41 items, 5 important content pieces were selected
 
 ---
 
+**Claude / OpenAI / Gemini Watch**
+1. [Anthropic OSS Scanner Credited With 21,337 Open-Source Fixes in Two Months](#item-frontier-ai-1) ⭐️ 6.0/10
+
 **Technology News**
-1. [vLLM v0.36.0 adds FP8-KV attention, new models, and Rust API features](#item-tech-news-1) ⭐️ 8.0/10
-2. [Freenet 1.0 Released as Rust and WebAssembly Rewrite](#item-tech-news-2) ⭐️ 7.0/10
-3. [The Grug Brained Developer Essay Draws Hacker News Discussion](#item-tech-news-3) ⭐️ 7.0/10
-4. [Tencent Hunyuan releases open-weight Hy4.1 flash with 1M-token context](#item-tech-news-4) ⭐️ 7.0/10
-5. [Researchers Document Widespread PyTorch KL Divergence Errors, Offer Open-Source Fix](#item-tech-news-5) ⭐️ 7.0/10
+1. [vLLM v0.36.0 adds models, FP8/NVFP4 KV cache and backend options](#item-tech-news-1) ⭐️ 8.0/10
+2. [The Grug Brained Developer, a 2022 essay on software complexity, on Hacker News](#item-tech-news-2) ⭐️ 8.0/10
+3. [Freenet 1.0 released as Rust rewrite with WebAssembly contracts](#item-tech-news-3) ⭐️ 7.0/10
+4. [Tencent Hunyuan Releases Open-Weight Hy4.1 Flash With 1M Context](#item-tech-news-4) ⭐️ 7.0/10
+
+---
+
+## Claude / OpenAI / Gemini Watch
+
+<a id="item-frontier-ai-1"></a>
+### [Anthropic OSS Scanner Credited With 21,337 Open-Source Fixes in Two Months](https://news.google.com/rss/articles/CBMijAFBVV95cUxPU2o4b3lIZ3hoSVlvTVlGZThBOFJBb1Zqa0E1c2RfOEk0Y2o0Q3lEUno2WFhmUW1mUDhHcVBySDlRM0ZuMGUtUlVRakZPMDhsdUw0U096WDRob2htMG9URGZvcDJ3NjN2d2dTU0dsTUR0cVBCMDFGU2RTSEdRR290aFNUdktoMGFtNFNoOA?oc=5) ⭐️ 6.0/10
+
+The Next Web reports that Anthropic's OSS Scanner led to 21,337 open-source fixes over a two-month period. The third-party account provides no scanner version, pricing, or availability details.
+
+google\_news · The Next Web · Dec 25, 17:12
+
+**「Background」** Anthropic's OSS Scanner is a Claude-driven vulnerability scanning program for open-source projects that had sent 85,077 reports across 594 enrolled projects, according to external coverage. Of the issues identified, 12,253 were rated critical or high severity, and 4,378 of those, or 36%, had exploits, based on reporting on Anthropic's figures.
+
+<details><summary>References</summary>
+<ul>
+<li><a href="https://forklog.com/en/anthropics-scanner-helps-fix-21337-issues-in-open-source-software/">Anthropic ’s Scanner Helps Fix 21 , 337 Issues in Open Source Software</a></li>
+<li><a href="https://aiweekly.co/alerts/anthropic-oss-scanner-85077-reports-21337-patches">Anthropic OSS Scanner : 85,077 Reports, 21 , 337 Patches | AI Weekly</a></li>
+<li><a href="https://habr.com/ru/companies/selectel/articles/1124656/">Только 25% багов, найденных OSS Scanner от Anthropic ... / Хабр</a></li>
+
+</ul>
+</details>
+
+**Tags**: `#anthropic`, `#open-source`, `#security`, `#vulnerability-scanning`, `#developer-tools`
 
 ---
 
 ## Technology News
 
 <a id="item-tech-news-1"></a>
-### [vLLM v0.36.0 adds FP8-KV attention, new models, and Rust API features](https://github.com/vllm-project/vllm/releases/tag/v0.36.0) ⭐️ 8.0/10
+### [vLLM v0.36.0 adds models, FP8/NVFP4 KV cache and backend options](https://github.com/vllm-project/vllm/releases/tag/v0.36.0) ⭐️ 8.0/10
 
-vLLM v0.36.0 is out with 1,055 commits from 427 contributors, spanning new models, attention and KV-cache changes, speculative decoding, and a Rust frontend that now supports Anthropic \`/v1/messages\` and \`/v1/messages/render\`. The release adds Qwen4 MoE support across NVIDIA, AMD ROCm, and Intel XPU, Amazon-FMR Ergo on NVIDIA and AMD MI350X/MI355X, and multimodal models including Molmo3 and SigLIP2 NaFlex. On Hopper SM90 it adds native FP8-KV attention via FlashAttention 4, an NVFP4 KV cache for full attention paired with FP8 for sliding-window layers, and a CAKE attention backend. Prebuilt artifacts include CUDA 13.2 PyPI wheels and Docker images, including a default CUDA 13.2 image on Python 3.14, plus ROCm 10.1, XPU, and CPU images; \`pip install vllm\` installs the CUDA 13.2 build.
+vLLM v0.36.0 packages 1,055 commits from 427 contributors and adds model, multimodal, attention, KV-cache, speculative-decoding, ROCm, frontend, and packaging changes. New model support includes Qwen4 MoE on CUDA, ROCm, and XPU; Amazon-FMR Ergo on NVIDIA and AMD MI350X/MI355X; Molmo3 multimodal; Cohere Transcribe 2.0 and Sirocco-ASR-v1; and SigLIP2 NaFlex embeddings. Engine additions include native FP8-KV attention on Hopper SM90 via FlashAttention 4, an NVFP4 full-attention KV cache paired with FP8 sliding-window layers, the \`--attention-backend CAKE\` option, ZAYA1.5-8B-Diffusion self-speculative decoding, and standalone Cohere DSpark drafts. Release artifacts include CUDA 13.2 wheels and Docker images, ROCm 10.1 wheels and images, XPU wheels and images, a CPU image, and CUDA wheels tagged \`cp311-abi3\`.
 
 github · khluu · Dec 25, 10:21
 
-**「Background」** vLLM is an LLM inference and serving engine distributed as Python wheels and Docker images for CUDA, ROCm, XPU, and CPU targets. This release updates its existing model-support, attention-backend, KV-cache, speculative-decoding, and Rust-frontend layers, including replacing legacy components such as \`gptq\_gemm\`/\`ExllamaLinearKernel\` and the \`oss-harmony\` parser.
+**「Background」** In LLM serving, the KV cache stores attention keys and values for previously processed tokens, so cache formats and attention backends directly affect memory use and decode throughput. Speculative decoding instead uses draft proposals—sometimes generated by the model itself—that the target model verifies.
 
-**「Impact」** Rust-frontend users who relied on the \`oss-harmony\` parser must account for its removal in v0.36.0, which replaces it with a native gpt-oss Harmony renderer and unified parser.
+**「Impact」** Teams deploying the ROCm build should validate against a coupled stack update: the ROCm 10.1 image now includes PyTorch 2.14, AITER v0.1.31.post1, and \`amd-kernels v20261201.00\`.
 
-**Tags**: `#vLLM`, `#LLM inference`, `#release notes`, `#KV cache`, `#speculative decoding`
+**Tags**: `#vLLM`, `#LLM inference`, `#KV cache`, `#multimodal models`, `#open source`
 
 ---
 
 <a id="item-tech-news-2"></a>
-### [Freenet 1.0 Released as Rust and WebAssembly Rewrite](https://freenet.org/about/news/freenet-1-0/) ⭐️ 7.0/10
+### [The Grug Brained Developer, a 2022 essay on software complexity, on Hacker News](https://grugbrain.dev/) ⭐️ 8.0/10
 
-Freenet 1.0 has been released as a Rust-rewritten, WebAssembly-based decentralized platform, according to the supplied item. Commenters note that this is not the Java-era Freenet: that project was renamed Hyphanet, while the current Freenet was previously called Locutus. The supplied material contains no release notes, platform requirements, or measured performance details.
+The Grug Brained Developer, a 2022 essay by a pseudonymous author, is the subject of a Hacker News discussion. The essay argues that complexity is the main enemy in software development and offers simple, humorous heuristics for keeping code maintainable and teams communicating. It presents accumulated folk advice rather than new research, a tool release, or a measured study.
 
-hackernews · theanonymousone · Dec 25, 18:01 · [Discussion](https://news.ycombinator.com/item?id=51052051)
+hackernews · tosh · Dec 25, 13:35 · [Discussion](https://news.ycombinator.com/item?id=51049398)
 
-**「Background」** The official announcement describes Freenet 1.0 as a decentralized replacement for the World Wide Web, released by Ian Clarke on December 25, 2026. Commenters connect it to the early-2000s Freenet lineage, saying the older project was renamed Hyphanet after Locutus took the Freenet name.
+**「Background」** The essay is written in deliberately broken "grug" prose by an author styling themselves the "grug brain developer," and Raph Levien published a plain-English translation in a public gist. Commenters on Hacker News noted that the piece feels like an older classic even though it dates to 2022.
 
-**「Community discussion」** Commenters debate whether strong anonymity is Freenet's essential differentiator, with one arguing that without it the platform offers little over the conventional internet, while another asks what protects a contributor's compute from being used by malicious actors. A WebAssembly toolchain developer also argues that platform-specific Wasm ABIs, including the kind Freenet uses, make automatic toolchain support difficult.
+**「Community Discussion」** Commenters largely endorse the essay as essential reading for junior developers; sean\_the\_geek says they ask juniors to consider who will debug and maintain the code five years later. vnorilo pushes back on the framing, arguing that many spaghetti codebases result from too little abstraction and architecture rather than too much complexity layered on.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="https://freenet.org/about/news/freenet-1-0/">Freenet 1 . 0 | Freenet</a></li>
+<li><a href="https://grugbrain.dev/">The Grug Brained Developer</a></li>
+<li><a href="https://news.ycombinator.com/item?id=44303542">The Grug Brained Developer ( 2022 ) | Hacker News</a></li>
+<li><a href="https://gist.github.com/raphlinus/f6b34f85d63c4b73a0242481ed66ad82?permalink_comment_id=4883414">Translation of grugbrain . dev into English · GitHub</a></li>
 
 </ul>
 </details>
 
-**Tags**: `#Freenet`, `#decentralization`, `#P2P networks`, `#WebAssembly`, `#open source`
+**Tags**: `#software-engineering`, `#complexity`, `#programming-essays`, `#maintainability`, `#developer-culture`
 
 ---
 
 <a id="item-tech-news-3"></a>
-### [The Grug Brained Developer Essay Draws Hacker News Discussion](https://grugbrain.dev/) ⭐️ 7.0/10
+### [Freenet 1.0 released as Rust rewrite with WebAssembly contracts](https://freenet.org/about/news/freenet-1-0/) ⭐️ 7.0/10
 
-The Grug Brained Developer, a 2022 essay arguing for simplicity and vigilance against software complexity, was posted to Hacker News on December 25, 2026, prompting discussion among developers about abstraction and maintainability. The item is a revisit of the essay rather than a new release or version, and the thread focuses on how its advice applies to future maintenance.
+Freenet 1.0 has been released as a Rust rewrite of the decentralized platform, introducing WebAssembly-based contracts. The available materials do not specify migration support from the earlier implementation, platform requirements, or concrete anonymity guarantees.
 
-hackernews · tosh · Dec 25, 13:35 · [Discussion](https://news.ycombinator.com/item?id=51049398)
+hackernews · theanonymousone · Dec 25, 18:01 · [Discussion](https://news.ycombinator.com/item?id=51052051)
 
-**「Background」** The essay's premise is that software complexity is a persistent source of maintenance difficulty, so developers should scrutinize abstractions and extra machinery that make code harder to understand. Its deliberately blunt “grug” voice is part of its appeal, according to commenters.
+**「Background」** The Freenet name previously belonged to a Java-based peer-to-peer platform for censorship-resistant, anonymous communication, which was renamed Hyphanet in mid-2023. The 1.0 release is announced by Ian Clarke, and commenters say the Freenet name moved to the newer Locutus project, a Rust rewrite of that original Java system.
 
-**「Community Discussion」** Commenters largely endorsed the essay's warnings: one said they ask juniors to imagine maintaining the code in five years, and another called it the first thing a junior programmer should read. A dissenting commenter argued that many spaghetti codebases suffer from too little abstraction and architecture, not too much, while another linked an August 2025 “AI appendix” offering a snapshot of LLM coding at the time.
+**「Impact」** Users installing the macOS app should verify that stopping or uninstalling Freenet actually stops the service: one commenter reported that \`freenet service uninstall\` and quitting the app did not stop it, and that root-owned symlinks required manual removal.
 
-**Tags**: `#software engineering`, `#complexity`, `#maintainability`, `#programming culture`, `#developer advice`
-
----
-
-<a id="item-tech-news-4"></a>
-### [Tencent Hunyuan releases open-weight Hy4.1 flash with 1M-token context](https://aihot.news/daily/2026-12-25) ⭐️ 7.0/10
-
-Tencent Hunyuan released Hy4.1 flash and an INT4-quantized version as open weights on Hugging Face, ModelScope, and AtomGit. The model has 220B total parameters, including 63.5B Engram parameters, with about 12B activated per token; it accepts text and image input, produces text output, and supports a 1M-token context window. The digest provides specifications but no benchmark results.
-
-rss · AIHOT 日报 · Dec 25, 00:00
-
-**「Why the parameter split matters」** In mixture-of-experts language models, only a fraction of the parameters is activated for each token, so total parameter count and per-token compute can differ substantially. Hy4.1 flash follows that pattern with 220B total parameters and roughly 12B active per token; the digest does not explain the role of the 63.5B Engram parameters.
-
-**「For developers」** Developers can obtain both the full and INT4-quantized weights from three model hubs, enabling self-hosted evaluation for long-context and image-input workloads. The digest does not list hardware requirements or benchmark scores, so deployment cost and model quality remain unverified.
-
-**Tags**: `#Tencent Hunyuan`, `#open-weight models`, `#mixture-of-experts`, `#long-context LLMs`, `#AI security`
-
----
-
-<a id="item-tech-news-5"></a>
-### [Researchers Document Widespread PyTorch KL Divergence Errors, Offer Open-Source Fix](https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&amp;mid=2247973285&amp;idx=3&amp;sn=91498290e5223ceee0130e0f6478dcb2) ⭐️ 7.0/10
-
-Researchers from six universities report that PyTorch's KL divergence can return negative values and, for closely matched distributions, can be wrong in both its value and gradient—including the gradient's sign—on CPU and GPU. Testing 8.5 million input combinations against high-precision reference results, the team says it has fixed all implementations evaluated; in one cited case, the same code produced a negative CPU result and a GPU result roughly 11 times the true value. The fixed code has been open-sourced and an issue filed with PyTorch, but no merge or upstream release is reported.
-
-rss · 量子位 · Dec 25, 03:06
-
-**「Background」** KL divergence is defined to be nonnegative, but conventional closed-form computations can lose accuracy when the two distributions are nearly identical—a regime the associated paper says was tested across 18 closed-form KL families and F.kl\_div. In practice, negative PyTorch outputs have often been dismissed as floating-point noise and clamped to zero, which would conceal rather than resolve value and gradient errors.
-
-**「Impact」** Users applying KL divergence to close distributions—as in knowledge distillation, RLHF, and model quantization—cannot treat clamping negative outputs to zero as a complete workaround, because the reported errors also affect gradient magnitude and sign. Until the submitted fix is merged and released by PyTorch, those users would need to track the issue or adopt the open-source implementation to obtain the corrected behavior.
+**「Community discussion」** Commenters debated whether Freenet offers a compelling alternative without strong anonymity, with one arguing that it has "essentially no USP" compared with the existing internet. A WebAssembly implementer welcomed the Wasm-based design but said bespoke ABIs across Wasm hosts make automatic toolchain support difficult.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="https://grafy.ai/news/research-reveals-widespread-errors-in-pytorch-kl-divergence-calculations">Errors in PyTorch KL divergence — Grafy News</a></li>
-<li><a href="https://arxiv.org/abs/2611.30835">The KL Divergence Is Never Negative, Except in PyTorch</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Hyphanet">Hyphanet - Wikipedia</a></li>
+<li><a href="https://freenet.org/about/news/freenet-1-0/">Freenet 1.0 | Freenet</a></li>
 
 </ul>
 </details>
 
-**Tags**: `#PyTorch`, `#numeric correctness`, `#KL divergence`, `#open source`, `#software testing`
+**Tags**: `#decentralized networks`, `#peer-to-peer`, `#privacy`, `#rust`, `#webassembly`
+
+---
+
+<a id="item-tech-news-4"></a>
+### [Tencent Hunyuan Releases Open-Weight Hy4.1 Flash With 1M Context](https://aihot.news/daily/2026-12-25) ⭐️ 7.0/10
+
+Tencent's Hunyuan team released Hy4.1 flash and an INT4-quantized version as open weights on Hugging Face, ModelScope, and AtomGit. The model has 220B total parameters, including 63.5B Engram parameters, with about 12B activated per token; it accepts text and images and produces text with a 1M-token context window. The digest provides no benchmark results or hardware requirements.
+
+rss · AIHOT 日报 · Dec 25, 00:00
+
+**「Background」** Tencent had previously released Hy4 flash; a third-party report says it was announced on November 17 and that instruction-tuned, FP8-quantized, and base checkpoints were posted on November 18 to Hugging Face, ModelScope, and GitCode. The current digest identifies Hy4.1 flash as an open-weight release but does not detail how it differs from that earlier model.
+
+**「Implications」** Teams considering self-hosting can evaluate the INT4 checkpoint as the lower-precision option, but without benchmarks or hardware figures in the digest, they will need to test quality and throughput against their own workloads.
+
+<details><summary>References</summary>
+<ul>
+<li><a href="https://jiazhuangai.com/en/articles/tencent-hunyuan-hy4-flash-open-weights-12b-active-1m-context-en">Tencent Opens Hy 4 flash : 12 B Active Parameters, 1 M Context , and...</a></li>
+
+</ul>
+</details>
+
+**Tags**: `#open-source-models`, `#LLM-release`, `#mixture-of-experts`, `#long-context`, `#AI-security`
 
 ---
 {% endraw %}
