@@ -229,22 +229,10 @@
     "twitter": {
       "enabled": true,
       "mode": "apify",
-      "users": [
-        "AnthropicAI",
-        "claudeai",
-        "alexalbert__",
-        "bcherny",
-        "mikeyk",
-        "OpenAI",
-        "OpenAIDevs",
-        "sama",
-        "gdb",
-        "GoogleDeepMind",
-        "GoogleAI",
-        "demishassabis",
-        "OfficialLoganK"
+      "users": [],
+      "keywords": [
+        "(from:AnthropicAI OR from:claudeai OR from:alexalbert__ OR from:bcherny OR from:mikeyk OR from:OpenAI OR from:OpenAIDevs OR from:sama OR from:gdb OR from:GoogleDeepMind OR from:GoogleAI OR from:demishassabis OR from:OfficialLoganK) -filter:replies"
       ],
-      "keywords": [],
       "fetch_limit": 100,
       "fetch_reply_text": false,
       "apify_token_env": "APIFY_TOKEN",
