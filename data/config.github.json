@@ -19,7 +19,7 @@
     "default_profile": "tech-news",
     "profile_settings": {
       "frontier-ai": {
-        "threshold": 6.0,
+        "threshold": 5.5,
         "topic_dedup": true
       },
       "tech-news": {
@@ -114,7 +114,10 @@
       "enabled": true,
       "fetch_top_stories": 30,
       "min_score": 120,
-      "profile": "tech-news"
+      "profile": [
+        "frontier-ai",
+        "tech-news"
+      ]
     },
     "rss": [
       {
@@ -170,7 +173,10 @@
         "url": "https://simonwillison.net/atom/everything/",
         "enabled": true,
         "category": "ai-tools",
-        "profile": "tech-news"
+        "profile": [
+          "frontier-ai",
+          "tech-news"
+        ]
       },
       {
         "name": "vLLM Blog",
@@ -199,21 +205,30 @@
         "url": "https://aihot.news/feed/daily.xml",
         "enabled": true,
         "category": "ai-news",
-        "profile": "tech-news"
+        "profile": [
+          "frontier-ai",
+          "tech-news"
+        ]
       },
       {
         "name": "量子位",
         "url": "https://wechat2rss.xlab.app/feed/7131b577c61365cb47e81000738c10d872685908.xml",
         "enabled": true,
         "category": "ai-news",
-        "profile": "tech-news"
+        "profile": [
+          "frontier-ai",
+          "tech-news"
+        ]
       },
       {
         "name": "新智元",
         "url": "https://wechat2rss.xlab.app/feed/ede30346413ea70dbef5d485ea5cbb95cca446e7.xml",
         "enabled": true,
         "category": "ai-news",
-        "profile": "tech-news"
+        "profile": [
+          "frontier-ai",
+          "tech-news"
+        ]
       }
     ],
     "google_news": {

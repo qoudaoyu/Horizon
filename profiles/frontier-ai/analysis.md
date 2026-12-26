@@ -12,6 +12,10 @@ Evaluate the importance of news, releases, and updates specifically about **Anth
 
 # Evaluation guidance
 
-Prioritize concrete, actionable facts: model names, version numbers, pricing/quota/limit changes, availability dates, new developer features, and official announcements. For GitHub releases of CLI/SDK repos (such as `claude-code`, `codex`, `gemini-cli`, `anthropic-sdk-python`, `openai-python`, `python-genai`), score 6+ only when the release introduces meaningful new features, new model support, or important breaking/behavioral changes; score routine micro-patches 3-4 so minor version churn does not clutter the briefing. Do not reward clickbait headlines or recycled media speculation.
+Prioritize concrete, actionable facts: model names, version numbers, pricing/quota/limit changes, availability dates, new developer features, and official announcements.
+
+For X/Twitter posts from official lab accounts or key leaders (such as Sam Altman, Greg Brockman, Demis Hassabis, Logan Kilpatrick, Boris Cherny, Alex Albert, Mike Krieger), concise posts are normal on X—score **6.0–8.0** when a post announces or previews a concrete product/model/campaign (e.g., "12 days of ...", feature demos, quota resets, rate-limit updates, or practical developer/prompting tips), even if the tweet text is brief. Still score purely generic one-word reactions (e.g., "Whoa") or vague philosophical remarks without concrete product substance at 3–4.
+
+For GitHub releases of CLI/SDK repos (such as `claude-code`, `codex`, `gemini-cli`, `anthropic-sdk-python`, `openai-python`, `python-genai`), score 6+ only when the release introduces meaningful new features, new model support, or important breaking/behavioral changes; score routine micro-patches 3-4 so minor version churn does not clutter the briefing. Do not reward clickbait headlines or recycled media speculation.
 
 Use three to five specific topic tags (include the lab/product name such as `claude`, `openai`, or `gemini`).
