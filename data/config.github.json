@@ -226,6 +226,32 @@
       "category": "frontier-ai",
       "profile": "frontier-ai"
     },
+    "twitter": {
+      "enabled": true,
+      "mode": "apify",
+      "users": [
+        "AnthropicAI",
+        "claudeai",
+        "alexalbert__",
+        "bcherny",
+        "mikeyk",
+        "OpenAI",
+        "OpenAIDevs",
+        "sama",
+        "gdb",
+        "GoogleDeepMind",
+        "GoogleAI",
+        "demishassabis",
+        "OfficialLoganK"
+      ],
+      "keywords": [],
+      "fetch_limit": 100,
+      "fetch_reply_text": false,
+      "apify_token_env": "APIFY_TOKEN",
+      "actor_id": "altimis~scweet",
+      "category": "frontier-ai",
+      "profile": "frontier-ai"
+    },
     "reddit": {
       "enabled": true,
       "subreddits": [
